@@ -16,7 +16,6 @@ impl UniCardDevice {
         }
     }
 
-    /// Simulates off-grid NFC tap-to-pay transaction on the UniCard hardware
     pub fn process_nfc_tap(&mut self, amount: u128, merchant_id: &str) -> Result<(), &'static str> {
         if self.is_locked {
             return Err("UniCard is locked. NFC chip disabled.");
@@ -43,6 +42,5 @@ fn main() {
     println!("NFC Interface Active: {}", unicard.nfc_enabled);
     println!("Off-Grid Vault Balance: {} ℤ", unicard.offline_balance);
 
-    // Simulate physical NFC payment tap
     unicard.process_nfc_tap(250, "MERCHANT_POS_882").unwrap();
 }
